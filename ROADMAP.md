@@ -12,7 +12,7 @@
 | **目标技术栈** | **Java 27** + **Spring Boot 4.2.1** + **Maven 3.10.3** + **微服务** + **Redis** + **PolarDB（PostgreSQL 兼容版）**；关键版本差异处附 **Spring Boot 3.x / Java 17–21** 对照说明。 |
 | **项目形态（双轨并行）** | ① **`labs/`（极简机制实验）**：每章先用最少依赖的小实验亲眼验证底层机制；<br>② **`insurance-app/`（贯穿实战主项目）**：从单体录单服务一路演进到「录单 + 核保」双微服务的迷你保险系统，每章往里叠加一层生产能力。 |
 | **日常互动节奏** | **Gemini 主笔中文精校**（Codex 交叉核验 + `autocorrect` 排版校验） → **你通读并过理解检查题** → **Codex 搭好工程骨架与验收测试（Red）** → **你亲手实现核心业务逻辑把测试跑绿（Green）** → **Gemini 逐行 Review 并复盘**。 |
-| **精校翻译节奏** | 紧跟主线阶段，每次提前 **1–2 章** 备好精校中文版存放在本地 `docs/chapters/`（按版权边界已加入 `.gitignore`，不推入公开仓库），术语统一维护于 [glossary/terminology.csv](./glossary/terminology.csv)。 |
+| **精校翻译与公开笔记** | 紧跟主线阶段，每次提前 **1–2 章** 备好完整本地中文精校稿于 `docs/chapters/`（按版权边界已加入 `.gitignore`，仅留本地）；同时在 `docs/notes/` 沉淀 100% 原创的结构化学习笔记与官方校注推送到公开库，术语统一维护于 [glossary/terminology.csv](./glossary/terminology.csv)。 |
 
 > **【教学假设】声明**：实战主项目 `insurance-app` 中的投保单字段、险种代码、费率公式、状态流转（如 `Draft → Validated → Auto-Underwriting → Manual-Underwriting / Pending-Payment → Issued / Declined / Withdrawn`）与角色权限均为教学假设，不代表公司真实生产规则。
 
@@ -27,7 +27,8 @@ Backend-from-first-principles/
 ├── glossary/
 │   └── terminology.csv        # 全仓中英文统一术语表
 ├── docs/
-│   └── chapters/              # Gemini 主笔精校的纯 Markdown 中文教程
+│   ├── notes/                 # 100% 原创结构化学习笔记、官方校注与保险场景对照（公开入库）
+│   └── chapters/              # 本地个人学习中文精校稿（按版权边界 gitignore，仅留本地）
 ├── labs/
 │   └── ch01-http-cors/        # 每章独立极简实验（先机制、后框架）
 └── insurance-app/             # 贯穿主项目：迷你保险录单与核保系统（Java 27 + Spring Boot 4.2.1）
@@ -90,7 +91,7 @@ Backend-from-first-principles/
 
 | 阶段 | 模块 / 章节 | 精校译文 | 极简实验（`labs/`） | 主项目（`insurance-app/`） | 验收与 Review |
 | --- | --- | --- | --- | --- | --- |
-| Stage 1 | 01 HTTP & CORS | ✅ 已定稿（本地 `docs/chapters/01-http-and-cors.md`） | ✅ 已就绪（[labs/ch01-http-cors](./labs/ch01-http-cors/README.md)） | ✅ 骨架与验收测试已就绪（[insurance-app](./insurance-app/README.md)，3 个 `TODO(student)` 待你实现） | ⏳ 待你阅读、过题并把 8 项 Red 跑绿 |
+| Stage 1 | 01 HTTP & CORS | ✅ 原创公开笔记（[01-http-and-cors-notes.md](./docs/notes/01-http-and-cors-notes.md)）+ 本地精校稿 | ✅ 已就绪（[labs/ch01-http-cors](./labs/ch01-http-cors/README.md)） | ✅ 骨架与验收测试已就绪（[insurance-app](./insurance-app/README.md)，3 个 `TODO(student)` 待你实现） | ⏳ 待你阅读、过题并把 8 项 Red 跑绿 |
 | Stage 1 | 02 路由 & 03 序列化 | ⏳ 下一批准备 | ⏳ | ⏳ | ⏳ |
 | Stage 1 | 05 校验 & 06 分层 | ⏳ | ⏳ | ⏳ | ⏳ |
 | Stage 1 | 07 REST API（+ 22 测试入门） | ⏳ | ⏳ | ⏳ | ⏳ |
