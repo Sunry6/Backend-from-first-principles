@@ -1,0 +1,11 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: insurance-app
+  mvc:
+    problemdetails:
+      enabled: true
+# Boot 4.2 使用 webmvc / webmvc-test starters；Boot 3.x 的 MockMvc 注解包不同。
+# 后续压缩实验可配置 server.compression.enabled=true；敏感录单响应仍必须 no-store。
+# 教学假设：生效日按 Asia/Shanghai；审计时刻使用 Clock.systemUTC() / Instant。

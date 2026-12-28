@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章：CORS 对照实验</title>
+<h1>CORS：预检与简单请求</h1>
+<p>教学假设：仅发送合成投保数据，不实现真实录单或幂等。打开 DevTools → Network 后点击按钮。</p>
+<label>API 地址 <input id="endpoint" size="55" value="http://localhost:8080/api/v1/applications"></label>
+<p><button id="json">JSON POST + 幂等键（预检）</button>
+<button id="simple">text/plain POST（简单请求）</button></p>
+<pre id="output" aria-live="polite"></pre>
+<script>
+async function send(preflight) {
+  const output = document.querySelector('#output');
+  output.textContent = '发送中，请同时观察 Network 和服务端响应头……';
+  try {
+    const response = await fetch(document.querySelector('#endpoint').value, {
+      method: 'POST',
+      headers: preflight
+        ? {'Content-Type': 'application/json', 'Idempotency-Key': 'lab-demo-001'}
+        : {'Content-Type': 'text/plain'},
+      body: preflight ? JSON.stringify({planCode: 'HEALTH_BASIC', sumInsured: '10000.00'}) : 'synthetic demo'
+    });
+    output.textContent = `HTTP ${response.status}\n${await response.text()}`;
+  } catch (error) {
+    output.textContent = `${error}\n失败不代表服务端没执行：请检查 OPTIONS 和实际 POST。`;
+  }
+}
+document.querySelector('#json').onclick = () => send(true);
+document.querySelector('#simple').onclick = () => send(false);
+</script>
+</html>

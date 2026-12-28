@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.DS_Store
+*.class
+*.log
+logs/
+.vscode/
+codex-session-*.md
+docs/chapters/
+
+
